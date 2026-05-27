@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 29% 97%;
+  --foreground: 214 33% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 214 33% 13%;
+  --primary: 164 74% 24%;
+  --primary-foreground: 160 60% 98%;
+  --muted: 210 18% 92%;
+  --muted-foreground: 215 14% 43%;
+  --accent: 38 92% 54%;
+  --accent-foreground: 28 65% 13%;
+  --destructive: 0 72% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 18% 84%;
+  --radius: 0.5rem;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+

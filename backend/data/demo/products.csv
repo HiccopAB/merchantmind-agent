@@ -1,0 +1,14 @@
+product_id,product_name,category,brand,cost,price,image_url
+p001,Smart Kitchen Scale,kitchen,HomeLab,11.00,29.90,demo-images/smart-kitchen-scale.jpg
+p002,Air Fryer Liners 100 Pack,kitchen,CookEase,4.00,14.50,demo-images/air-fryer-liners.jpg
+p003,Ergonomic Desk Lamp,office,LumaWork,18.00,49.00,demo-images/desk-lamp.jpg
+p004,Noise Cancel Earbuds,electronics,SoundNest,32.00,89.00,demo-images/earbuds.jpg
+p005,Yoga Mat Pro,sports,FlexZen,15.00,39.00,demo-images/yoga-mat.jpg
+p006,Stainless Water Bottle,sports,TrailCup,8.00,24.00,demo-images/water-bottle.jpg
+p007,Vitamin Gummies,health,NutraDaily,9.00,19.90,demo-images/vitamin-gummies.jpg
+p008,Pet Grooming Brush,pet,PawCare,6.00,18.50,demo-images/pet-brush.jpg
+p009,Minimalist Backpack,fashion,UrbanCarry,21.00,58.00,demo-images/backpack.jpg
+p010,Ceramic Coffee Set,kitchen,MorningWare,16.00,45.00,demo-images/coffee-set.jpg
+p011,Baby Sleep Projector,baby,DreamNest,23.00,64.00,demo-images/sleep-projector.jpg
+p012,Makeup Organizer,beauty,ClearVanity,7.00,22.00,demo-images/makeup-organizer.jpg
+

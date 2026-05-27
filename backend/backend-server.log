@@ -1,0 +1,71 @@
+INFO:     Started server process [42616]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+MerchantMind cache warmed for olist: {'dashboard': 3.213, 'products': 1.974, 'reviews': 0.53, 'customers': 0.912, 'recommendations': 12.345, 'images': 0.327, 'actions': 15.427}
+INFO:     127.0.0.1:60049 - "GET /api/agent/workflow/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60049 - "POST /api/voice/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60071 - "POST /api/voice/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61354 - "OPTIONS /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61868 - "OPTIONS /api/products/diagnosis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54849 - "OPTIONS /api/reviews/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62390 - "OPTIONS /api/customers/segments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53206 - "OPTIONS /api/recommendations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61354 - "OPTIONS /api/actions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52373 - "OPTIONS /api/images/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61868 - "OPTIONS /api/dataset/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62390 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61868 - "GET /api/products/diagnosis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52373 - "GET /api/reviews/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61354 - "GET /api/customers/segments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62390 - "GET /api/images/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53206 - "GET /api/recommendations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54849 - "GET /api/actions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61868 - "GET /api/dataset/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56677 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56677 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56692 - "GET /api/search HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:56682 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56694 - "GET /api/dataset/load?source=olist HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:56695 - "GET /api/dataset/load?source=demo HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:56681 - "GET /api/products/diagnosis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56690 - "GET /api/customers/segments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56691 - "GET /api/reviews/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56693 - "GET /api/recommendations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56696 - "GET /api/dataset/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50525 - "OPTIONS /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52121 - "OPTIONS /api/products/diagnosis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "OPTIONS /api/reviews/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64492 - "OPTIONS /api/customers/segments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54996 - "OPTIONS /api/recommendations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56016 - "OPTIONS /api/images/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64492 - "OPTIONS /api/actions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54996 - "OPTIONS /api/dataset/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56016 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/products/diagnosis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50525 - "GET /api/customers/segments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52121 - "GET /api/reviews/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64492 - "GET /api/recommendations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56016 - "GET /api/actions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54996 - "GET /api/images/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52121 - "GET /api/dataset/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51172 - "OPTIONS /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63184 - "OPTIONS /api/products/diagnosis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65534 - "OPTIONS /api/reviews/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60490 - "OPTIONS /api/customers/segments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59862 - "OPTIONS /api/recommendations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54606 - "OPTIONS /api/images/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51172 - "OPTIONS /api/actions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63184 - "OPTIONS /api/dataset/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59862 - "GET /api/reviews/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54606 - "GET /api/products/diagnosis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51172 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63184 - "GET /api/customers/segments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60490 - "GET /api/recommendations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65534 - "GET /api/images/analysis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59862 - "GET /api/actions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54606 - "GET /api/dataset/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52695 - "OPTIONS /api/voice/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52695 - "POST /api/voice/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59178 - "OPTIONS /api/report/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59178 - "POST /api/report/generate HTTP/1.1" 200 OK

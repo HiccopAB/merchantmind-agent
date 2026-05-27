@@ -1,0 +1,38 @@
+review_id,order_id,product_id,review_score,review_title,review_comment,review_date
+r1001,o1001,p001,5,Accurate,Scale is easy to use and readings are stable,2026-01-11
+r1002,o1002,p004,2,Connection drops,Earbuds sound good but bluetooth disconnects often,2026-01-15
+r1003,o1003,p003,4,Useful lamp,Good brightness and compact desk footprint,2026-01-13
+r1004,o1004,p005,5,Comfortable,Mat has great grip for daily workouts,2026-01-14
+r1005,o1005,p010,3,Okay set,Cup finish looks nice but box arrived crushed,2026-01-17
+r1006,o1006,p007,5,Tastes good,Kids liked the flavor and packaging was clean,2026-01-15
+r1007,o1007,p004,1,Late and faulty,Delivery was late and left earbud stopped charging,2026-01-21
+r1008,o1008,p009,4,Simple design,Backpack looks minimal and fits laptop well,2026-01-18
+r1009,o1009,p006,4,Solid bottle,Keeps water cold and does not leak,2026-01-19
+r1010,o1010,p011,2,Too dim,Projection is weaker than photos and shipping was late,2026-01-23
+r1011,o1011,p012,5,Neat organizer,Clear drawers make makeup easy to sort,2026-01-20
+r1012,o1012,p008,4,Works well,Brush removes pet hair quickly,2026-01-22
+r1013,o1013,p001,4,Good value,Second purchase and still reliable,2026-01-24
+r1014,o1014,p003,3,Average,Light angle is good but base feels light,2026-01-24
+r1015,o1015,p004,1,Bad battery,Battery drains fast and delivery missed promise,2026-01-28
+r1016,o1016,p005,5,Great bundle,Mat and bottle worked well together,2026-01-26
+r1017,o1017,p007,4,Fresh,Product arrived fresh and sealed,2026-01-27
+r1018,o1018,p002,2,Thin liners,Liners are thinner than expected and box was delayed,2026-01-30
+r1019,o1019,p011,3,Mixed,Projector is cute but motor is noisy,2026-01-29
+r1020,o1020,p004,1,Not recommended,One earbud failed after two days,2026-02-02
+r1021,o1021,p010,4,Nice gift,Giftable packaging and good color,2026-01-31
+r1022,o1022,p006,5,No leaks,Bottle is sturdy and easy to clean,2026-02-01
+r1023,o1023,p009,4,Roomy,Bag has enough pockets and feels durable,2026-02-04
+r1024,o1024,p008,5,Pet approved,Good grip and gentle bristles,2026-02-03
+r1025,o1025,p003,2,Flickers,Lamp flickers after long use,2026-02-04
+r1026,o1026,p001,5,Fast setup,Easy setup and the display is readable,2026-02-05
+r1027,o1027,p004,1,Delayed again,Shipping was late and case scratches easily,2026-02-09
+r1028,o1028,p011,2,Not bright,Projection image is blurry,2026-02-07
+r1029,o1029,p005,4,Good mat,Comfortable thickness and easy to roll,2026-02-08
+r1030,o1030,p010,5,Beautiful,Coffee set looks premium on the table,2026-02-09
+r1031,o1031,p006,4,Awaiting arrival,Tracking looks normal so far,2026-02-07
+r1032,o1032,p003,4,Good,Desk lamp is bright enough for reading,2026-02-08
+r1033,o1033,p009,5,Excellent,Lightweight and clean design,2026-02-09
+r1034,o1034,p004,2,Concerned,Similar reviews mention charging issue,2026-02-10
+r1035,o1035,p011,3,Need update,Waiting for payment retry before shipment,2026-02-11
+r1036,o1036,p005,3,Cancelled,Cancelled before delivery,2026-02-08
+

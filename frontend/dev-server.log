@@ -1,0 +1,35 @@
+
+> merchantmind-agent-frontend@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3010
+
+   ▲ Next.js 15.5.18
+   - Local:        http://127.0.0.1:3010
+   - Network:      http://127.0.0.1:3010
+
+ ✓ Starting...
+ ✓ Ready in 1567ms
+ ○ Compiling /voice ...
+ ✓ Compiled /voice in 2.1s (695 modules)
+ GET /voice 200 in 2401ms
+ ✓ Compiled /recommendations in 356ms (702 modules)
+ GET /recommendations 200 in 530ms
+ ✓ Compiled /voice in 120ms (422 modules)
+ GET /voice 200 in 351ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2s (1774 modules)
+ GET /voice 200 in 63ms
+ ✓ Compiled /search in 392ms (1244 modules)
+ GET /search 200 in 488ms
+ ✓ Compiled /products in 238ms (1253 modules)
+ GET /products 200 in 317ms
+ ✓ Compiled /reviews in 476ms (1264 modules)
+ GET /reviews 200 in 542ms
+ ✓ Compiled /customers in 258ms (1271 modules)
+ GET /customers 200 in 316ms
+ GET /reviews 200 in 27ms
+ ✓ Compiled /images in 253ms (1280 modules)
+ GET /images 200 in 311ms
+ ✓ Compiled /actions in 276ms (1293 modules)
+ GET /actions 200 in 329ms
+ ✓ Compiled /report in 283ms (1306 modules)
+ GET /report 200 in 340ms

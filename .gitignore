@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+node_modules/
+.next/
+out/
+dist/
+
+.env
+.env.local
+backend/config/llm_settings.json
+
+# Large local Kaggle dataset files should not be committed.
+backend/data/olist/*.csv
+!backend/data/olist/.gitkeep

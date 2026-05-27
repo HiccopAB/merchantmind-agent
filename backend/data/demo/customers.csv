@@ -1,0 +1,20 @@
+customer_id,customer_name,segment,city,state,signup_date
+c001,Avery Chen,repeat_buyer,Seattle,WA,2025-08-11
+c002,Brooke Miller,new_customer,Austin,TX,2025-12-02
+c003,Cameron Lee,high_value,San Jose,CA,2025-05-22
+c004,Dakota Smith,repeat_buyer,Denver,CO,2025-09-15
+c005,Emery Davis,price_sensitive,Chicago,IL,2025-10-01
+c006,Finley Wilson,high_value,Boston,MA,2025-07-04
+c007,Gray Johnson,new_customer,Miami,FL,2025-12-27
+c008,Harper Brown,repeat_buyer,Portland,OR,2025-04-18
+c009,Indigo Garcia,price_sensitive,Phoenix,AZ,2025-11-06
+c010,Jordan Martinez,high_value,Los Angeles,CA,2025-03-29
+c011,Kai Anderson,new_customer,Atlanta,GA,2025-12-19
+c012,Logan Thomas,repeat_buyer,New York,NY,2025-06-07
+c013,Morgan Taylor,price_sensitive,Dallas,TX,2025-09-30
+c014,Nico Moore,high_value,San Diego,CA,2025-02-14
+c015,Oakley Jackson,new_customer,Columbus,OH,2025-12-30
+c016,Parker White,repeat_buyer,Nashville,TN,2025-08-02
+c017,Quinn Harris,price_sensitive,Minneapolis,MN,2025-10-13
+c018,Riley Clark,high_value,San Francisco,CA,2025-01-25
+
