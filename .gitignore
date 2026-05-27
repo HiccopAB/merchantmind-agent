@@ -13,4 +13,5 @@ backend/config/llm_settings.json
 
 # Large local Kaggle dataset files should not be committed.
 backend/data/olist/*.csv
+backend/data/olist/*.zip
 !backend/data/olist/.gitkeep
