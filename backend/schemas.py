@@ -149,6 +149,32 @@ class VoiceQueryResponse(BaseModel):
     evidence: list[SearchEvidence]
     suggested_actions: list[str]
     system_prompt: str
+    rag_context: list[dict[str, Any]] = []
+
+
+class ProductRAGSearchRequest(BaseModel):
+    query: str
+    top_k: int = 5
+
+
+class ProductRAGSearchResponse(BaseModel):
+    query: str
+    top_k: int
+    backend: str
+    reranker: str
+    results: list[dict[str, Any]]
+
+
+class ProductRAGStatusResponse(BaseModel):
+    dataset_source: str
+    dataset_loaded_at: str
+    documents: int
+    vector_backend: str
+    milvus_collection: str | None = None
+    embedding: str
+    reranker: str
+    reranker_configured: bool
+    error: str | None = None
 
 
 class RecommendationItem(BaseModel):
@@ -215,6 +241,26 @@ class LLMSettingsRequest(BaseModel):
     base_url: str = ""
     api_key: str = ""
     temperature: float = 0.2
+
+
+class RAGSettingsResponse(BaseModel):
+    backend: Literal["local", "milvus"]
+    milvus_uri: str
+    embedding_model: str
+    reranker_model: str
+    reranker_base_url: str
+    reranker_configured: bool
+    reranker_api_key_masked: str | None = None
+    config_path: str
+
+
+class RAGSettingsRequest(BaseModel):
+    backend: Literal["local", "milvus"] = "local"
+    milvus_uri: str = ""
+    embedding_model: str = "local-hash-embedding-384"
+    reranker_model: str = "bge-reranker-v2-m3"
+    reranker_base_url: str = ""
+    reranker_api_key: str = ""
 
 
 class AgentWorkflowResponse(BaseModel):

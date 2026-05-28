@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from agents.decision_agent import generate_action_copy, set_action_status
 from agents.image_insight_agent import save_uploaded_images
+from agents.intelligence_agent import intelligence_center
 from agents.langgraph_workflow import langgraph_status, run_merchantmind_graph
 from agents.search_agent import search_business
 from agents.voice_agent import voice_business_query
@@ -28,6 +29,8 @@ from analysis_cache import (
 )
 from data_loader import dataset_status, get_data, reload_dataset, reload_demo_data
 from llm_settings import get_llm_settings, save_llm_settings
+from rag.product_rag import product_rag_status, rebuild_product_rag, search_product_rag
+from rag_settings import get_rag_settings, save_rag_settings
 from schemas import (
     ActionItem,
     AgentWorkflowResponse,
@@ -42,6 +45,11 @@ from schemas import (
     LLMSettingsRequest,
     LLMSettingsResponse,
     ProductDiagnosisItem,
+    ProductRAGSearchRequest,
+    ProductRAGSearchResponse,
+    ProductRAGStatusResponse,
+    RAGSettingsRequest,
+    RAGSettingsResponse,
     RecommendationItem,
     ReportResponse,
     ReviewAnalysisResponse,
@@ -152,6 +160,16 @@ def save_llm_settings_endpoint(request: LLMSettingsRequest) -> LLMSettingsRespon
     return LLMSettingsResponse(**save_llm_settings(request.model_dump()))
 
 
+@app.get("/api/settings/rag", response_model=RAGSettingsResponse)
+def rag_settings_endpoint() -> RAGSettingsResponse:
+    return RAGSettingsResponse(**get_rag_settings(include_secret=False))
+
+
+@app.post("/api/settings/rag", response_model=RAGSettingsResponse)
+def save_rag_settings_endpoint(request: RAGSettingsRequest) -> RAGSettingsResponse:
+    return RAGSettingsResponse(**save_rag_settings(request.model_dump()))
+
+
 @app.get("/api/agent/workflow/status")
 def agent_workflow_status() -> dict[str, object]:
     return langgraph_status()
@@ -192,9 +210,29 @@ def voice_query(request: VoiceQueryRequest) -> VoiceQueryResponse:
     return VoiceQueryResponse(**voice_business_query(get_data(), request.query))
 
 
+@app.get("/api/rag/products/status", response_model=ProductRAGStatusResponse)
+def product_rag_status_endpoint() -> ProductRAGStatusResponse:
+    return ProductRAGStatusResponse(**product_rag_status(get_data()))
+
+
+@app.post("/api/rag/products/rebuild", response_model=ProductRAGStatusResponse)
+def product_rag_rebuild_endpoint() -> ProductRAGStatusResponse:
+    return ProductRAGStatusResponse(**rebuild_product_rag(get_data()))
+
+
+@app.post("/api/rag/products/search", response_model=ProductRAGSearchResponse)
+def product_rag_search_endpoint(request: ProductRAGSearchRequest) -> ProductRAGSearchResponse:
+    return ProductRAGSearchResponse(**search_product_rag(get_data(), request.query, request.top_k))
+
+
 @app.get("/api/recommendations", response_model=list[RecommendationItem])
 def recommendation_center() -> list[RecommendationItem]:
     return [RecommendationItem(**item) for item in cached_recommendations(get_data())]
+
+
+@app.get("/api/intelligence/center")
+def intelligence_center_endpoint() -> dict[str, object]:
+    return intelligence_center(get_data())
 
 
 @app.post("/api/upload/images", response_model=ImageUploadResponse)

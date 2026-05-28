@@ -195,6 +195,48 @@ export type SearchResult = {
 
 export type VoiceQueryResult = SearchResult & {
   system_prompt: string;
+  rag_context?: ProductRAGHit[];
+};
+
+export type ProductRAGHit = {
+  score?: number;
+  rerank_score?: number;
+  text: string;
+  metadata: {
+    product_id?: string;
+    product?: string;
+    category?: string;
+    revenue?: string;
+    revenue_value?: number;
+    orders?: number;
+    units_sold?: number;
+    avg_score?: number;
+    review_count?: number;
+    negative_review_count?: number;
+    negative_review_rate?: number;
+    risk_hint?: string;
+    promotion_hint?: string;
+  };
+};
+
+export type ProductRAGStatus = {
+  dataset_source: string;
+  dataset_loaded_at: string;
+  documents: number;
+  vector_backend: string;
+  milvus_collection?: string | null;
+  embedding: string;
+  reranker: string;
+  reranker_configured: boolean;
+  error?: string | null;
+};
+
+export type ProductRAGSearchResult = {
+  query: string;
+  top_k: number;
+  backend: string;
+  reranker: string;
+  results: ProductRAGHit[];
 };
 
 export type ReportData = {
@@ -227,6 +269,26 @@ export type LLMSettingsInput = {
   temperature: number;
 };
 
+export type RAGSettings = {
+  backend: "local" | "milvus";
+  milvus_uri: string;
+  embedding_model: string;
+  reranker_model: string;
+  reranker_base_url: string;
+  reranker_configured: boolean;
+  reranker_api_key_masked?: string | null;
+  config_path: string;
+};
+
+export type RAGSettingsInput = {
+  backend: "local" | "milvus";
+  milvus_uri: string;
+  embedding_model: string;
+  reranker_model: string;
+  reranker_base_url: string;
+  reranker_api_key: string;
+};
+
 export type AgentWorkflowResult = {
   engine: string;
   ran_at: string;
@@ -235,4 +297,43 @@ export type AgentWorkflowResult = {
   executive_summary: string;
   report_outline: string[];
   evidence_counts: Record<string, number>;
+};
+
+export type IntelligenceCenter = {
+  generated_at: string;
+  dataset: {
+    source: string;
+    tables: Record<string, number>;
+  };
+  executive_summary: string[];
+  knowledge_graph: {
+    summary: string;
+    nodes: Array<{ id: string; type: string; label: string; metric?: string | number; risk?: string }>;
+    edges: Array<{ source: string; target: string; relation: string; evidence: string }>;
+    evidence_chains: Array<{ question: string; chain: string[] }>;
+  };
+  predictive_agent: {
+    summary: string;
+    sales_forecast: Array<Record<string, unknown>>;
+    review_risk: Array<Record<string, unknown>>;
+    stock_risk: Array<Record<string, unknown>>;
+    roi_estimation: Array<Record<string, unknown>>;
+    top_negative_signal?: Record<string, unknown>;
+  };
+  automation_flow: {
+    summary: string;
+    voice_entrypoints: string[];
+    workflow: Array<Record<string, unknown>>;
+    automation_rules: Array<Record<string, unknown>>;
+  };
+  decision_agent: {
+    summary: string;
+    strategy_ranking: Array<Record<string, unknown>>;
+    coupon_policy: Array<Record<string, unknown>>;
+    guardrails: string[];
+  };
+  multimodal: {
+    summary: string;
+    image_issues: ImageInsight[];
+  };
 };

@@ -1,13 +1,16 @@
 from __future__ import annotations
 
-import os
 import json
+import os
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from typing import Any
 
 from llm_settings import get_llm_settings
+
+
+MOCK_MESSAGE = "Mock insight: 已基于后端结构化指标完成分析。配置 API Key 后，这里会切换为真实模型总结。"
 
 
 @dataclass(frozen=True)
@@ -20,14 +23,12 @@ class LLMClient:
 
     def generate(self, prompt: str, context: dict[str, Any] | None = None) -> str:
         if not self.api_key:
-            return (
-                "Mock insight: 已基于后端结构化指标完成分析。配置 API Key 后，这里会切换为真实模型总结。"
-            )
+            return MOCK_MESSAGE
 
         if self.provider in {"openai", "deepseek", "openai_compatible"}:
             return self._generate_openai_compatible(prompt, context)
         if self.provider == "gemini":
-            return "Gemini 已保存配置；当前版本先保留 mock fallback，后续可接 Gemini REST 接口。"
+            return "Gemini 配置已保存；当前版本先保留 mock fallback，后续可接 Gemini REST 接口。"
         return "Mock insight: 当前 provider 未启用真实调用。"
 
     def _endpoint(self) -> str:
@@ -57,7 +58,7 @@ class LLMClient:
         }
         request = urllib.request.Request(
             f"{self._endpoint()}/chat/completions",
-            data=json.dumps(body).encode("utf-8"),
+            data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
             headers={
                 "Authorization": f"Bearer {self.api_key}",
                 "Content-Type": "application/json",
@@ -74,7 +75,7 @@ class LLMClient:
 
 def get_llm_client() -> LLMClient:
     settings = get_llm_settings(include_secret=True)
-    provider = settings.get("provider") or os.getenv("MERCHANTMIND_LLM_PROVIDER", "mock")
+    provider = str(settings.get("provider") or os.getenv("MERCHANTMIND_LLM_PROVIDER", "mock"))
     api_key = (
         settings.get("api_key")
         or os.getenv("OPENAI_API_KEY")
@@ -84,7 +85,7 @@ def get_llm_client() -> LLMClient:
     if not api_key:
         provider = "mock"
     return LLMClient(
-        provider=str(provider),
+        provider=provider,
         api_key=api_key,
         model=str(settings.get("model") or "mock-merchantmind"),
         base_url=str(settings.get("base_url") or ""),

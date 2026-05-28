@@ -8,3 +8,5 @@ ImageHash==4.3.1
 python-multipart==0.0.20
 langgraph==0.2.60
 langchain-core==0.3.28
+pymilvus==3.0.0
+milvus-lite==3.0

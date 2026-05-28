@@ -21,10 +21,15 @@ import type {
   DatasetStatus,
   ImageInsight,
   ImageUploadResult,
+  IntelligenceCenter,
   AgentWorkflowResult,
   LLMSettings,
   LLMSettingsInput,
   ProductDiagnosis,
+  ProductRAGSearchResult,
+  ProductRAGStatus,
+  RAGSettings,
+  RAGSettingsInput,
   Recommendation,
   ReportData,
   ReviewAnalysis,
@@ -234,14 +239,75 @@ export async function queryVoiceAgent(query: string): Promise<ApiResult<VoiceQue
       ...mockSearchResult,
       query: query || mockSearchResult.query,
       system_prompt: "Mock fallback voice prompt.",
+      rag_context: [],
     },
   );
+}
+
+export async function fetchProductRAGStatus(): Promise<ProductRAGStatus> {
+  return requestJson<ProductRAGStatus>("/api/rag/products/status");
+}
+
+export async function rebuildProductRAG(): Promise<ProductRAGStatus> {
+  return requestJson<ProductRAGStatus>("/api/rag/products/rebuild", { method: "POST" });
+}
+
+export async function searchProductRAG(query: string, topK = 5): Promise<ProductRAGSearchResult> {
+  return requestJson<ProductRAGSearchResult>("/api/rag/products/search", {
+    method: "POST",
+    body: JSON.stringify({ query, top_k: topK }),
+  });
 }
 
 export async function fetchRecommendations(): Promise<ApiResult<Recommendation[]>> {
   return cachedApiResult(
     "recommendations",
     () => withFallback(() => requestJson<Recommendation[]>("/api/recommendations"), mockRecommendations),
+  );
+}
+
+export async function fetchIntelligenceCenter(): Promise<ApiResult<IntelligenceCenter>> {
+  return withFallback(
+    () => requestJson<IntelligenceCenter>("/api/intelligence/center"),
+    {
+      generated_at: new Date().toISOString(),
+      dataset: { source: "mock", tables: {} },
+      executive_summary: [
+        "经营知识图谱与 Agentic RAG 已连接商品、评价、广告和用户分群证据。",
+        "预测型 Agent 已输出销量、差评、库存和 ROI 四类前瞻风险。",
+        "自动化任务流把语音查询和 Agent 建议转化为可跟踪行动。",
+        "Decision Agent 对推荐、优惠券和广告投放策略进行约束排序。",
+      ],
+      knowledge_graph: {
+        summary: "Mock 经营知识图谱",
+        nodes: [],
+        edges: [],
+        evidence_chains: [],
+      },
+      predictive_agent: {
+        summary: "Mock 预测型 Agent",
+        sales_forecast: [],
+        review_risk: [],
+        stock_risk: [],
+        roi_estimation: [],
+      },
+      automation_flow: {
+        summary: "Mock 自动化任务流",
+        voice_entrypoints: ["经营总览", "高风险商品"],
+        workflow: [],
+        automation_rules: [],
+      },
+      decision_agent: {
+        summary: "Mock Decision Agent",
+        strategy_ranking: [],
+        coupon_policy: [],
+        guardrails: [],
+      },
+      multimodal: {
+        summary: "Mock 多模态图片分析",
+        image_issues: [],
+      },
+    },
   );
 }
 
@@ -324,6 +390,17 @@ export async function fetchLLMSettings(): Promise<LLMSettings> {
 
 export async function saveLLMSettings(settings: LLMSettingsInput): Promise<LLMSettings> {
   return requestJson<LLMSettings>("/api/settings/llm", {
+    method: "POST",
+    body: JSON.stringify(settings),
+  });
+}
+
+export async function fetchRAGSettings(): Promise<RAGSettings> {
+  return requestJson<RAGSettings>("/api/settings/rag");
+}
+
+export async function saveRAGSettings(settings: RAGSettingsInput): Promise<RAGSettings> {
+  return requestJson<RAGSettings>("/api/settings/rag", {
     method: "POST",
     body: JSON.stringify(settings),
   });

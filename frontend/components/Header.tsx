@@ -11,6 +11,7 @@ import type { DatasetStatus } from "@/lib/types";
 const pageTitles: Record<string, { title: string; eyebrow: string }> = {
   "/": { title: "经营总览", eyebrow: "商家经营驾驶舱" },
   "/dashboard": { title: "经营总览", eyebrow: "商家经营驾驶舱" },
+  "/intelligence": { title: "智能决策", eyebrow: "Agentic RAG、预测 Agent 与自动化任务流" },
   "/search": { title: "经营搜索", eyebrow: "基于证据的大模型经营检索" },
   "/voice": { title: "语音助手", eyebrow: "基于知识库与经营证据的语音 Agent" },
   "/products": { title: "商品诊断", eyebrow: "类目与 SKU 风险扫描" },
@@ -20,7 +21,7 @@ const pageTitles: Record<string, { title: string; eyebrow: string }> = {
   "/images": { title: "图片分析", eyebrow: "商品图片质量监控" },
   "/actions": { title: "行动中心", eyebrow: "来自 Agent 的可执行任务" },
   "/report": { title: "经营报告", eyebrow: "Markdown 经营报告预览" },
-  "/settings": { title: "Agent 设置", eyebrow: "LangGraph 工作流与大模型接口" },
+  "/settings": { title: "Agent 设置", eyebrow: "LangGraph、RAG 与大模型接口" },
 };
 
 function datasetLabel(status?: DatasetStatus) {

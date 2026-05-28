@@ -10,8 +10,13 @@ dist/
 .env
 .env.local
 backend/config/llm_settings.json
+backend/config/rag_settings.json
 
 # Large local Kaggle dataset files should not be committed.
 backend/data/olist/*.csv
 backend/data/olist/*.zip
 !backend/data/olist/.gitkeep
+
+# Generated local RAG indexes.
+backend/data/rag/*
+!backend/data/rag/.gitkeep

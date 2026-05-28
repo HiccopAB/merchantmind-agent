@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  BarChart3,
   Boxes,
+  BrainCircuit,
   ClipboardList,
   FileText,
   ImageIcon,
@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "经营总览", caption: "Dashboard", icon: LayoutDashboard },
+  { href: "/intelligence", label: "智能决策", caption: "Intelligence Center", icon: BrainCircuit },
   { href: "/search", label: "经营搜索", caption: "Business Search", icon: Search },
   { href: "/voice", label: "语音助手", caption: "Voice Agent", icon: Mic },
   { href: "/products", label: "商品诊断", caption: "Products", icon: Boxes },
@@ -30,7 +31,7 @@ const navItems = [
   { href: "/images", label: "图片分析", caption: "Image Insight", icon: ImageIcon },
   { href: "/actions", label: "行动中心", caption: "Action Center", icon: ClipboardList },
   { href: "/report", label: "经营报告", caption: "Report", icon: FileText },
-  { href: "/settings", label: "Agent 设置", caption: "LangGraph & LLM", icon: Settings },
+  { href: "/settings", label: "Agent 设置", caption: "LLM / RAG / LangGraph", icon: Settings },
 ];
 
 export function Sidebar() {
@@ -39,9 +40,7 @@ export function Sidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col bg-slate-950 text-white lg:flex">
       <div className="flex h-24 items-center gap-3 border-b border-white/10 px-6">
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-          <BarChart3 className="h-5 w-5" aria-hidden="true" />
-        </div>
+        <img src="/merchantmind-icon.svg" alt="MerchantMind Agent" className="h-11 w-11 rounded-2xl" />
         <div>
           <p className="text-base font-semibold">MerchantMind Agent</p>
           <p className="text-xs text-slate-400">商家智能经营决策助手</p>
