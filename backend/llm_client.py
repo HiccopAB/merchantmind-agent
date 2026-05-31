@@ -7,10 +7,14 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any
 
+from llm_guardrails import guard_user_query, sanitize_context, security_system_prompt
 from llm_settings import get_llm_settings
 
 
-MOCK_MESSAGE = "Mock insight: 已基于后端结构化指标完成分析。配置 API Key 后，这里会切换为真实模型总结。"
+MOCK_MESSAGE = (
+    "Mock insight: 已基于后端结构化指标完成分析。"
+    "配置 API Key 后，这里会切换为真实模型总结。"
+)
 
 
 @dataclass(frozen=True)
@@ -22,11 +26,18 @@ class LLMClient:
     temperature: float = 0.2
 
     def generate(self, prompt: str, context: dict[str, Any] | None = None) -> str:
+        guard = guard_user_query(prompt)
+        if guard["decision"] == "block":
+            return guard["user_message"]
+
         if not self.api_key:
             return MOCK_MESSAGE
 
+        safe_prompt = str(guard["sanitized_text"])
+        safe_context = sanitize_context(context or {})
+
         if self.provider in {"openai", "deepseek", "openai_compatible"}:
-            return self._generate_openai_compatible(prompt, context)
+            return self._generate_openai_compatible(safe_prompt, safe_context)
         if self.provider == "gemini":
             return "Gemini 配置已保存；当前版本先保留 mock fallback，后续可接 Gemini REST 接口。"
         return "Mock insight: 当前 provider 未启用真实调用。"
@@ -38,21 +49,25 @@ class LLMClient:
             return "https://api.deepseek.com"
         return "https://api.openai.com/v1"
 
-    def _generate_openai_compatible(self, prompt: str, context: dict[str, Any] | None = None) -> str:
+    def _generate_openai_compatible(self, prompt: str, context: dict[str, Any]) -> str:
         body = {
             "model": self.model,
             "temperature": self.temperature,
             "messages": [
                 {
                     "role": "system",
-                    "content": (
-                        "你是 MerchantMind Agent 的经营分析总结器。只能基于输入的结构化证据回答，"
-                        "不要编造不存在的数据。"
-                    ),
+                    "content": security_system_prompt(),
                 },
                 {
                     "role": "user",
-                    "content": json.dumps({"prompt": prompt, "context": context or {}}, ensure_ascii=False),
+                    "content": json.dumps(
+                        {
+                            "task": prompt,
+                            "trusted_backend_evidence": context,
+                            "output_rule": "只基于 trusted_backend_evidence 作答；没有证据就说明证据不足。",
+                        },
+                        ensure_ascii=False,
+                    ),
                 },
             ],
         }

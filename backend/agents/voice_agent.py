@@ -13,6 +13,7 @@ from analysis_cache import (
 from currency import format_cny
 from data_loader import DataStore
 from llm_client import get_llm_client
+from llm_guardrails import guard_user_query, safety_voice_response
 from rag.product_rag import search_product_rag
 
 
@@ -199,6 +200,11 @@ def _actions(store: DataStore, query: str) -> dict[str, Any]:
 
 
 def voice_business_query(store: DataStore, query: str) -> dict[str, Any]:
+    guard = guard_user_query(query)
+    if guard["decision"] == "block":
+        return safety_voice_response(query, guard)
+
+    query = str(guard["sanitized_text"])
     intent = _detect_voice_intent(query)
     handlers = {
         "summary": _summary,

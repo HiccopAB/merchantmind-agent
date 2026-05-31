@@ -29,6 +29,7 @@ from analysis_cache import (
 )
 from data_loader import dataset_status, get_data, reload_dataset, reload_demo_data
 from llm_settings import get_llm_settings, save_llm_settings
+from llm_guardrails import scan_text, security_policy
 from rag.product_rag import product_rag_status, rebuild_product_rag, search_product_rag
 from rag_settings import get_rag_settings, save_rag_settings
 from schemas import (
@@ -173,6 +174,16 @@ def save_rag_settings_endpoint(request: RAGSettingsRequest) -> RAGSettingsRespon
 @app.get("/api/agent/workflow/status")
 def agent_workflow_status() -> dict[str, object]:
     return langgraph_status()
+
+
+@app.get("/api/security/policy")
+def security_policy_endpoint() -> dict[str, object]:
+    return security_policy()
+
+
+@app.post("/api/security/scan")
+def security_scan_endpoint(request: dict[str, str]) -> dict[str, object]:
+    return scan_text(request.get("text", ""), surface=request.get("surface", "user_input"))
 
 
 @app.post("/api/agent/workflow/run", response_model=AgentWorkflowResponse)

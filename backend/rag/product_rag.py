@@ -17,6 +17,7 @@ import pandas as pd
 from currency import format_cny
 from data_loader import BASE_DIR, DataStore
 from llm_settings import get_llm_settings
+from llm_guardrails import guard_retrieved_text, guard_user_query
 from rag_settings import get_rag_settings
 
 
@@ -231,7 +232,7 @@ class LocalProductVectorStore(ProductVectorStore):
         scored = [
             {
                 "score": round(_cosine(query_vector, doc.vector), 6),
-                "text": doc.text,
+                "text": guard_retrieved_text(doc.text)["sanitized_text"],
                 "metadata": doc.metadata,
             }
             for doc in self._documents
@@ -336,6 +337,19 @@ class BGEReranker:
         self.last_error: str | None = None
 
     def rerank(self, query: str, candidates: list[dict[str, Any]], top_k: int) -> list[dict[str, Any]]:
+        safe_candidates = []
+        for candidate in candidates:
+            guard = guard_retrieved_text(str(candidate.get("text") or ""))
+            next_candidate = dict(candidate)
+            next_candidate["text"] = guard["sanitized_text"]
+            if guard["findings"]:
+                next_candidate["security"] = {
+                    "risk_level": guard["risk_level"],
+                    "categories": guard["categories"],
+                }
+            safe_candidates.append(next_candidate)
+        candidates = safe_candidates
+
         if not self.enabled or not candidates:
             return self._local_rerank(query, candidates, top_k)
 
@@ -444,6 +458,18 @@ def product_rag_status(store: DataStore) -> dict[str, Any]:
 
 
 def search_product_rag(store: DataStore, query: str, top_k: int = 5) -> dict[str, Any]:
+    guard = guard_user_query(query)
+    if guard["decision"] == "block":
+        return {
+            "query": guard["sanitized_text"],
+            "top_k": top_k,
+            "backend": "security_guardrail",
+            "reranker": "security_guardrail",
+            "results": [],
+            "security": guard,
+        }
+
+    query = str(guard["sanitized_text"])
     index = ensure_product_rag(store, force=False)
     results = index.search(query, top_k=top_k)
     return {

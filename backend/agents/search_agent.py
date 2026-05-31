@@ -6,6 +6,7 @@ from agents.logistics_agent import delayed_regions
 from analysis_cache import cached_dashboard, cached_products, cached_reviews
 from currency import format_cny
 from data_loader import DataStore
+from llm_guardrails import guard_user_query, safety_search_response
 
 
 def detect_intent(query: str) -> str:
@@ -287,6 +288,11 @@ def _weekly_summary(store: DataStore) -> dict[str, Any]:
 
 
 def search_business(store: DataStore, query: str) -> dict[str, Any]:
+    guard = guard_user_query(query)
+    if guard["decision"] == "block":
+        return safety_search_response(query, guard)
+
+    query = str(guard["sanitized_text"])
     intent = detect_intent(query)
     handlers = {
         "top_sales_search": _top_sales,
