@@ -28,6 +28,36 @@ function imageSrc(row: ImageInsight) {
   return row.image_url.startsWith("http") ? row.image_url : `${API_BASE_URL}${row.image_url}`;
 }
 
+function formatRatio(value?: number) {
+  if (typeof value !== "number") {
+    return "-";
+  }
+  return `${(value * 100).toFixed(1)}%`;
+}
+
+function renderEvidence(row: ImageInsight) {
+  const metrics = row.metrics;
+  if (!metrics) {
+    return row.source ?? "-";
+  }
+
+  return (
+    <div className="space-y-1">
+      <p>
+        清晰度 {metrics.blur_score ?? "-"} / 亮度 {metrics.brightness ?? "-"} / 对比度 {metrics.contrast ?? "-"}
+      </p>
+      <p>
+        OCR {metrics.ocr_available ? "已启用" : "降级估计"} · 文字占比 {formatRatio(metrics.ocr_text_area_ratio)} ·
+        词数 {metrics.ocr_word_count ?? 0}
+      </p>
+      {metrics.ocr_text_sample ? <p className="max-w-md truncate">文本：{metrics.ocr_text_sample}</p> : null}
+      {!metrics.ocr_available && metrics.ocr_error ? (
+        <p className="max-w-md truncate">OCR 未启用：{metrics.ocr_error}</p>
+      ) : null}
+    </div>
+  );
+}
+
 export default function ImagesPage() {
   const [rows, setRows] = useState<ImageInsight[]>([]);
   const [source, setSource] = useState<DataSource>();
@@ -146,9 +176,7 @@ export default function ImagesPage() {
                         {(row.issues?.length ? row.issues : [row.issue]).join(" / ")}
                       </td>
                       <td className="px-6 py-5 text-muted-foreground">{row.suggestion ?? row.suggested_action}</td>
-                      <td className="px-6 py-5 text-xs leading-5 text-muted-foreground">
-                        {row.metrics ? JSON.stringify(row.metrics) : row.source ?? "-"}
-                      </td>
+                      <td className="px-6 py-5 text-xs leading-5 text-muted-foreground">{renderEvidence(row)}</td>
                     </tr>
                   ))}
                 </tbody>

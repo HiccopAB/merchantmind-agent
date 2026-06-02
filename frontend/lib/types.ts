@@ -162,7 +162,25 @@ export type ImageInsight = {
   issues?: string[];
   suggested_action: string;
   suggestion?: string;
-  metrics?: Record<string, unknown>;
+  metrics?: {
+    blur_score?: number;
+    brightness?: number;
+    contrast?: number;
+    width?: number;
+    height?: number;
+    phash?: string | null;
+    duplicate_of?: string | null;
+    duplicate_distance?: number | null;
+    text_status?: string;
+    ocr_available?: boolean;
+    ocr_engine?: string;
+    ocr_text_area_ratio?: number;
+    ocr_word_count?: number;
+    ocr_confidence?: number | null;
+    ocr_text_sample?: string;
+    ocr_error?: string | null;
+    [key: string]: unknown;
+  };
   source?: "demo" | "uploaded" | string;
 };
 

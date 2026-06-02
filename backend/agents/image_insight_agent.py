@@ -107,6 +107,7 @@ def image_analysis() -> list[dict[str, Any]]:
                 "too_bright": "过曝",
                 "low_contrast": "低对比度",
                 "duplicate": "重复图片",
+                "too_much_text": "文字过多",
             }.get(issue, issue)
             for issue in issues
         )
@@ -141,6 +142,13 @@ def image_analysis() -> list[dict[str, Any]]:
                     "duplicate_of": duplicate.get("duplicate_of"),
                     "duplicate_distance": duplicate.get("distance"),
                     "text_status": quality["text_status"],
+                    "ocr_available": quality["ocr"]["ocr_available"],
+                    "ocr_engine": quality["ocr"]["ocr_engine"],
+                    "ocr_text_area_ratio": quality["ocr"]["ocr_text_area_ratio"],
+                    "ocr_word_count": quality["ocr"]["ocr_word_count"],
+                    "ocr_confidence": quality["ocr"]["ocr_confidence"],
+                    "ocr_text_sample": quality["ocr"]["ocr_text_sample"],
+                    "ocr_error": quality["ocr"].get("ocr_error"),
                 },
                 "source": source,
             }

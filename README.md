@@ -24,7 +24,7 @@ MerchantMind Agent 是一个面向中小电商商家的 AI 经营分析系统。
 - Review Center：对 1-2 星差评做关键词归因、典型评论和客服回复模板。
 - Customer Segments：简化 RFM 用户分层，输出高价值、沉睡、新客和价格敏感用户。
 - Recommendation Center：生成推广、优化、召回、捆绑销售和内容生产建议。
-- Image Insight：使用 OpenCV / Pillow / imagehash 检测清晰度、亮度、对比度、重复图片和图片问题。
+- Image Insight：使用 OpenCV / Pillow / imagehash / OCR 检测清晰度、亮度、对比度、重复图片、文字占比和图片问题。
 - Action Center：把 Agent 结论转成可接受、忽略、生成文案的任务。
 - Report：生成 Markdown 经营报告。
 - Settings：配置 LLM、RAG、Milvus、BGE-Reranker、LangGraph 和安全策略。
@@ -123,6 +123,7 @@ AI / Agent：
 - OpenCV Laplacian variance 清晰度检测
 - Pillow 图片处理
 - imagehash/phash 重复图片检测
+- pytesseract OCR 文字识别；未安装 Tesseract 时降级为 OpenCV 文字区域占比估计
 - 规则化图片质量评分
 
 ## 本地运行
@@ -310,7 +311,7 @@ LangGraph   Agentic RAG   Predictive Agent   Voice Agent   Decision Agent   Mult
 
 - 接入真实电商平台和广告平台，但保留 Demo / Olist 离线演示能力。
 - 引入更完整的时间序列预测、广告 ROI 归因和库存补货优化。
-- 加强多模态商品图理解，例如 OCR、图文一致性、主体占比和风格统一性检测。
+- 加强多模态商品图理解，例如图文一致性、主体占比和风格统一性检测。
 - 加入强化学习策略优化机制，用线上反馈优化推荐、优惠券和广告预算分配。
 - 增加多租户、RBAC、审计日志、人工审批和任务自动化编排。
 - 扩展 LLM 安全评测集，对 Prompt Injection、Jailbreak、RAG 投毒和数据泄露做自动回归测试。
